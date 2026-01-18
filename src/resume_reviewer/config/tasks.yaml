@@ -1,0 +1,47 @@
+resume_review_task:
+  description: >
+    Review the following resume and identify issues related to structure,
+    clarity, and presentation.
+
+    Resume:
+    {{ resume_text }}
+  expected_output: >
+    Bullet points describing resume quality and structure.
+  agent: resume_reviewer
+
+skill_matching_task:
+  description: >
+    Compare the resume skills with the job description below and identify
+    missing or weak skills.
+
+    Resume:
+    {{ resume_text }}
+
+    Job Description:
+    {{ job_description_text }}
+  expected_output: >
+    A bullet list of missing or mismatched skills.
+  agent: skill_matcher
+
+final_recommendation_task:
+  description: >
+    Using the resume review feedback and skill matching analysis,
+    produce FINAL recommendations that are STRICTLY aligned
+    to the provided job description.
+
+    Resume:
+    {{ resume_text }}
+
+    Job Description:
+    {{ job_description_text }}
+
+    Rules:
+    - Do NOT use placeholders
+    - Reference specific job skills
+    - Be concrete and role-specific
+  expected_output: >
+    Job-aligned actionable resume recommendations.
+  agent: final_recommender
+  context:
+    - resume_review_task
+    - skill_matching_task
